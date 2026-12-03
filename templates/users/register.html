@@ -1,0 +1,98 @@
+{% extends "users/basic.html" %}
+
+{% block title %}Register | BookMySeat{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5 mb-5">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-person-plus-fill mr-2"></i> Register</h4>
+      </div>
+
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+
+          {% if forms.non_field_errors %}
+          <div class="alert alert-danger">{{ forms.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="form-group">
+            <label for="{{ forms.username.id_for_label }}">Username <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+              </div>
+              {{ forms.username }}
+            </div>
+            <small class="form-text text-muted">{{ forms.username.help_text }}</small>
+            {% for error in forms.username.errors %}
+            <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ forms.email.id_for_label }}">Email <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+              </div>
+              {{ forms.email }}
+            </div>
+            {% for error in forms.email.errors %}
+            <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ forms.password1.id_for_label }}">Password</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              </div>
+              {{ forms.password1 }}
+            </div>
+            <div class="small text-muted">{{ forms.password1.help_text|safe }}</div>
+            {% for error in forms.password1.errors %}
+            <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ forms.password2.id_for_label }}">Password confirmation</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              </div>
+              {{ forms.password2 }}
+            </div>
+            <small class="form-text text-muted">{{ forms.password2.help_text }}</small>
+            {% for error in forms.password2.errors %}
+            <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill"></i> Register
+          </button>
+        </form>
+      </div>
+
+      <div class="card-footer text-center">
+        Already have an account? <a href="{% url 'login' %}">Log In</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.card-body input:not([type=hidden])').forEach(function (input) {
+      input.classList.add('form-control');
+    });
+  });
+</script>
+{% endblock %}

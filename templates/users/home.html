@@ -1,0 +1,227 @@
+{% extends "users/basic.html" %}
+
+{% block content %}
+<style>
+  .section-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 40px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #007bff;
+  }
+  .tile-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+  }
+  .tile-card:hover {
+    transform: translateY(-5px);
+  }
+  .tile {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 64px;
+  }
+  .tile-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .tile-card .card-body {
+    padding: 12px 15px;
+  }
+  .tile-card h6 {
+    margin: 0;
+    font-weight: bold;
+  }
+</style>
+
+<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li
+      data-target="#carouselExampleIndicators"
+      data-slide-to="0"
+      class="active"
+    ></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+  </ol>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img
+        class="d-block w-100"
+        src="https://assets-in.bmscdn.com/promotions/cms/creatives/1728390794440_bandlanddesktop.jpg"
+        height="300"
+        alt="First slide"
+      />
+    </div>
+    <div class="carousel-item">
+      <img
+        class="d-block w-100"
+        src="https://assets-in.bmscdn.com/promotions/cms/creatives/1729172081740_sorcar1240x300.jpg"
+        height="300"
+        alt="Second slide"
+      />
+    </div>
+    <div class="carousel-item">
+      <img
+        class="d-block w-100"
+        src="https://assets-in.bmscdn.com/promotions/cms/creatives/1726036566435_playcardnewweb.jpg"
+        height="300"
+        alt="Third slide"
+      />
+    </div>
+  </div>
+  <a
+    class="carousel-control-prev"
+    href="#carouselExampleIndicators"
+    role="button"
+    data-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a
+    class="carousel-control-next"
+    href="#carouselExampleIndicators"
+    role="button"
+    data-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+
+<div class="container mt-4">
+  {% if not user.is_authenticated %}
+  <div class="alert alert-info" role="alert">
+    Please <a href="{% url 'login' %}" class="alert-link">Login</a> or
+    <a href="{% url 'register' %}" class="alert-link">Register</a> to continue
+  </div>
+  {% endif %}
+  <div>Recommended Movies</div>
+  <div class="row">
+    {% for movie in movies|slice:":4" %}
+    <div class="col-md-3 col-sm-6">
+      <a
+        href="{% url 'theater_list' movie.id %}"
+        class="text-decoration-none"
+        style="text-decoration: none; color: inherit"
+      >
+        <div class="card h-100">
+          <img
+            src="{{movie.image.url}}"
+            alt="image"
+            class="card-img-top"
+            height="300"
+          />
+          <div class="card-body">
+            <h5>{{movie.name}}</h5>
+            <p class="mb-1">
+              <span class="short-text">{{movie.description|truncatewords:20}}</span>
+              <span class="full-text" style="display: none">{{movie.description}}</span>
+            </p>
+            {% if movie.description|wordcount > 20 %}
+            <span class="read-more text-primary" style="cursor: pointer">Read more</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-title">The Best of Live Events</div>
+  <div class="row">
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #f12711, #f5af19)"><i class="bi bi-mic-fill"></i></div><div class="card-body"><h6>Stand-Up Comedy Night</h6></div></div></div>
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #7f00ff, #e100ff)"><i class="bi bi-emoji-laughing-fill"></i></div><div class="card-body"><h6>Improv Comedy Show</h6></div></div></div>
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #0f2027, #2c5364)"><i class="bi bi-mic"></i></div><div class="card-body"><h6>Open Mic Night</h6></div></div></div>
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #373b44, #4286f4)"><i class="bi bi-magic"></i></div><div class="card-body"><h6>Magic Show</h6></div></div></div>
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #11998e, #38ef7d)"><i class="bi bi-egg-fried"></i></div><div class="card-body"><h6>Food Festival</h6></div></div></div>
+    <div class="col-md-2 col-sm-4"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #cb2d3e, #ef473a)"><i class="bi bi-controller"></i></div><div class="card-body"><h6>Gaming Tournament</h6></div></div></div>
+  </div>
+
+  <div class="section-title">Premiere</div>
+  <div class="row">
+    <div class="col-md-3 col-sm-6"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #232526, #414345)"><i class="bi bi-film"></i></div><div class="card-body"><h6>Red Carpet Night</h6></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #ee0979, #ff6a00)"><i class="bi bi-camera-reels-fill"></i></div><div class="card-body"><h6>Weekend Screening</h6></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #2193b0, #6dd5ed)"><i class="bi bi-star-fill"></i></div><div class="card-body"><h6>Director's Cut Show</h6></div></div></div>
+    <div class="col-md-3 col-sm-6"><div class="card tile-card"><div class="tile" style="background: linear-gradient(135deg, #614385, #516395)"><i class="bi bi-ticket-perforated-fill"></i></div><div class="card-body"><h6>Special Preview</h6></div></div></div>
+  </div>
+
+  <div class="section-title">Your Music Studio</div>
+  <div class="row">
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/kanye.jpg" class="tile-img" alt="Kanye West" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #8e2de2, #4a00e0)"><i class="bi bi-music-note-beamed"></i></div>
+        <div class="card-body"><h6>Kanye West</h6></div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/drake.jpg" class="tile-img" alt="Drake" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #f7971e, #ffd200)"><i class="bi bi-headphones"></i></div>
+        <div class="card-body"><h6>Drake</h6></div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/weeknd.jpg" class="tile-img" alt="The Weeknd" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #b91d1d, #1a1a1a)"><i class="bi bi-disc-fill"></i></div>
+        <div class="card-body"><h6>The Weeknd</h6></div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/kendrick.jpg" class="tile-img" alt="Kendrick Lamar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #1d976c, #93f9b9)"><i class="bi bi-mic-fill"></i></div>
+        <div class="card-body"><h6>Kendrick Lamar</h6></div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/travis.jpg" class="tile-img" alt="Travis Scott" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #7b4397, #dc2430)"><i class="bi bi-speaker-fill"></i></div>
+        <div class="card-body"><h6>Travis Scott</h6></div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-4">
+      <div class="card tile-card">
+        <img src="/media/movies/jcole.jpg" class="tile-img" alt="J. Cole" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="tile" style="display: none; background: linear-gradient(135deg, #1c92d2, #f2fcfe)"><i class="bi bi-soundwave"></i></div>
+        <div class="card-body"><h6>J. Cole</h6></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.read-more').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      var body = btn.closest('.card-body');
+      var shortText = body.querySelector('.short-text');
+      var fullText = body.querySelector('.full-text');
+      var isOpen = fullText.style.display !== 'none';
+
+      shortText.style.display = isOpen ? 'inline' : 'none';
+      fullText.style.display = isOpen ? 'none' : 'inline';
+      btn.textContent = isOpen ? 'Read more' : 'Read less';
+    });
+  });
+</script>
+{% endblock %}
