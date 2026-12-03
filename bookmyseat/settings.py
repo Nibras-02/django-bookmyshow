@@ -26,7 +26,8 @@ SECRET_KEY = 'django-insecure-l*lw^rhypuu!m0cqr-q#w0)g7$a^lk7u2^+%qotj7@9k=s=k+p
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['.onrender.com', '.vercel.app', '127.0.0.1', 'localhost']
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'https://*.vercel.app']
 
 
 # Application definition
@@ -86,9 +87,6 @@ DATABASES = {
         conn_max_age=600,
     )
 }
-DATABASES['default']=dj_database_url.parse('postgresql://django_bookmyshow_pvnu_user:5GB1SFRxDu4oLWfrsFMvmWRUIawNsNKh@dpg-dc8lk3ijnfac73e89c10-a.oregon-postgres.render.com/django_bookmyshow_pvnu')
-#postgresql://django_bookmyshow_pvnu_user:5GB1SFRxDu4oLWfrsFMvmWRUIawNsNKh@dpg-dc8lk3ijnfac73e89c10-a.oregon-postgres.render.com/django_bookmyshow_pvnu
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
